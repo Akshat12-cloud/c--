@@ -92,6 +92,9 @@ void deletenode(Node* &head ,int position){
         }
         curr->prev=NULL;
         previous->next=curr->next;
+        if(curr->next!=NULL){
+            previous->next->prev=previous;
+        }
         curr->next=NULL;
         delete curr;
 
